@@ -1,0 +1,4 @@
+Algorithm,Memory Utilisation,Processes Allocated,Internal Fragmentation Levels
+First Fit,80.0,100.0,31.35294117647059
+Best Fit,80.0,100.0,31.35294117647059
+Worst Fit,60.0,75.0,56.41176470588235
