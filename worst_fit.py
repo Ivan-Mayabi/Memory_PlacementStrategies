@@ -10,7 +10,7 @@ memory['Allocated']='false'
 memory['Allocated PID']='none'
 memory['Allocated Size']=0
 
-# Get the one that will fit best in a certain location
+# Get the one that will fit worst in a certain location
 """Criteria for worst fit
     - Go through the processes
         - Get the difference between the one that you want to place and the memory slots available
