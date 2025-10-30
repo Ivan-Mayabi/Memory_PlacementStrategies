@@ -25,11 +25,14 @@ for index,process_allocated in process.iterrows():
 
     mask = (Possible['Allocated']=='false')
     Possible = Possible[mask]
-    least = Possible['Difference'].idxmin()
+    if len(Possible):
+        least = Possible['Difference'].idxmin()
 
-    memory.loc[least,'Allocated']='True'
-    memory.loc[least,'Allocated PID']=process_allocated['PID']
-    memory.loc[least,'Allocated Size']=process_allocated['Size']
+        memory.loc[least,'Allocated']='True'
+        memory.loc[least,'Allocated PID']=process_allocated['PID']
+        memory.loc[least,'Allocated Size']=process_allocated['Size']
+    else:
+        continue
 
 # Check the result
 memory['Difference'] = memory['Size']-memory['Allocated Size']
@@ -62,13 +65,13 @@ util_mask = memory['Allocated']=='True'
 utilised = memory[util_mask]
 
 memory_utilisation = (len(utilised)/len(memory))*100
-print(memory_utilisation)
+print("Memory Utilisation: "+ str(memory_utilisation))
 
 process_allocation = (len(utilised)/len(process))*100
-print(process_allocation)
+print("Process Allocation: "+ str(process_allocation))
 
 internal_frag_level = (memory['Difference'].sum() / memory['Size'].sum())*100
-print(internal_frag_level)
+print("Internal Fragmentation Percentage: "+ str(internal_frag_level))
 
 # Write to the  analysis file
 with open('analysis.csv','a',newline='') as file:

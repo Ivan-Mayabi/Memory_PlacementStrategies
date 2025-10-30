@@ -62,13 +62,13 @@ util_mask = memory['Allocated']=='True'
 utilised = memory[util_mask]
 
 memory_utilisation = (len(utilised)/len(memory))*100
-print(memory_utilisation)
+print("Memory Utilisation: "+str(memory_utilisation))
 
 process_allocation = (len(utilised)/len(process))*100
-print(process_allocation)
+print("Process Allocation: "+str(process_allocation))
 
 internal_frag_level = (memory['Difference'].sum() / memory['Size'].sum())*100
-print(internal_frag_level)
+print("Internal Fragmentation Percentage: "+str(internal_frag_level))
 
 # Write to the  analysis file
 with open('analysis.csv','a',newline='') as file:
